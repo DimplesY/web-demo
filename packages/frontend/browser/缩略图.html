@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+
+      .box {
+        width: 100vw;
+        height: 30px;
+        border: 1px solid red;
+        position: relative;
+      }
+
+      .tag {
+        height: 100%;
+        width: 100px;
+        background: blue;
+        cursor: pointer;
+        position: absolute;
+        left: 0px;
+        top: 0px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box" id="box">
+      <div class="tag" id="indicator"></div>
+    </div>
+
+    <script>
+      const box = document.querySelector('#box')
+      const indicator = document.querySelector('#indicator')
+      let isMove = false
+      let startPoint = {
+        x: 0,
+        y: 0,
+      }
+
+      // function handleClick(e) {
+      //   const x = e.clientX
+      //   const y = e.clientY
+      //   const left = x - indicator.offsetWidth / 2
+      //   indicator.style.left = (left < 0 ? 0 : left) + 'px'
+      // }
+
+      function handleMouseDown(e) {
+        startPoint.x = e.clientX
+        startPoint.y = e.clientY
+        isMove = true
+        document.body.addEventListener('mousemove', handleMouseMove)
+        document.body.addEventListener('mouseup', handleMouseUp)
+      }
+
+      function handleMouseMove(e) {
+        if (isMove) {
+          const x = e.clientX
+          const y = e.clientY
+          const left = indicator.offsetLeft + x - startPoint.x
+          indicator.style.left = (left < 0? 0 : left) + 'px'
+          startPoint.x = x
+          startPoint.y = y
+        }
+      }
+
+      function handleMouseUp() {
+        isMove = false
+        document.body.removeEventListener('mousemove', handleMouseMove)
+        document.body.removeEventListener('mouseup', handleMouseUp)
+      }
+
+
+      // box.addEventListener('click', handleClick)
+
+      box.addEventListener('mousedown', handleMouseDown)
+
+
+    </script>
+  </body>
+</html>

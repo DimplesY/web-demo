@@ -1,0 +1,30 @@
+{
+  "name": "@js-example/monorepo",
+  "version": "1.0.0",
+  "description": "A monorepo of JavaScript learning examples organized by functionality",
+  "packageManager": "pnpm@10.9.0",
+  "scripts": {
+    "build": "pnpm --recursive build",
+    "dev": "pnpm --recursive dev",
+    "test": "pnpm --recursive test",
+    "lint": "pnpm --recursive lint"
+  },
+  "keywords": ["javascript", "learning", "examples", "monorepo"],
+  "author": "DimplesY",
+  "license": "MIT",
+  "devDependencies": {
+    "@babel/generator": "^7.26.3",
+    "@babel/parser": "^7.26.3",
+    "@babel/traverse": "^7.26.4",
+    "@prisma/client": "5.7.1",
+    "@types/lodash-es": "^4.17.12",
+    "@types/node": "^22.10.1",
+    "lodash-es": "^4.17.21",
+    "mono-jsx": "^0.1.2",
+    "prisma": "^6.0.1",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "eventemitter3": "^5.0.1"
+  }
+}

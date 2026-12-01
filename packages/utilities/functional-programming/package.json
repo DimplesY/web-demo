@@ -1,0 +1,18 @@
+{
+  "name": "functional-programming",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "lodash": "^4.17.21",
+    "ramda": "^0.30.1"
+  },
+  "devDependencies": {
+    "@types/lodash": "^4.17.16",
+    "@types/ramda": "^0.30.2"
+  }
+}
